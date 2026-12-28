@@ -10,9 +10,9 @@
 
 // Watermark
 #ifndef dev
-    #define SURTR_VERSION = "0.1.2";
+    #define SURTR_VERSION = "0.1.3";
 #else
-    #define SURTR_VERSION = "-0.1.2"; // Invalid version, gameplay should not be valid for runs
+    #define SURTR_VERSION = "-0.1.3"; // Invalid version, gameplay should not be valid for runs
 #endif
 
 // Game version strings: [BuildInfoString] BuildConfig ?Platform? BuildMachine (Changelist LocalChanges?empty?) BuildTime

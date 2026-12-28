@@ -164,48 +164,68 @@ function tomb_wait_ice_enter(){
 // Portal Exit
 function tomb_wait_portal_exit(){
 
-    for(i=0; i<4;i++){
-        image_room = struct::get( "teleport_room_" + i, "targetname" );
-        image_room thread run_chamber_exit( i );
-    }
-
+    a_s_teleporters = struct::get_array( "trigger_teleport_pad", "targetname" );
+    array::thread_all( a_s_teleporters, ::tomb_teleport_triggers );
 }
 
-function run_chamber_exit( n_pos ){
+function tomb_teleport_triggers(){
+    self endon( "death" );
 
-    for(;;){
-        self waittill( "stop_teleport_fx" );
-        player = undefined;
-        foreach( e_player in GetPlayers() ){
-            if( e_player.characterindex != n_pos ) continue;
+    level waittill( "start_zombie_round_logic" );
+    e_model = level.a_teleport_models[ self.script_int ];
 
-            player = e_player;
+    level waittill( "enable_teleporter_" + self.script_int );
+    level thread tomb_chamber_exit( self.script_int );
+}
+
+function tomb_chamber_exit( n_enum ){
+
+    s_portal = level.a_teleport_exits[ n_enum ];
+    e_portal_frame = level.a_portal_exit_frames[ n_enum ];
+
+    str_building_flag = e_portal_frame.targetname + "_building";
+
+    str_targetname = StrTok(s_portal.targetname, "_");
+    str_element = str_targetname[str_targetname.size -1];
+
+    for(;;)
+    {
+        level flag::wait_till( str_building_flag );
+
+        level flag::wait_till_clear( str_building_flag );
+        s_portal thread tomb_teleporter_radius_think( str_element );
+
+        s_portal waittill( "teleporter_radius_stop" );
+    } 
+}
+
+
+function tomb_teleporter_radius_think( str_element ){
+    self endon( "teleporter_radius_stop" );
+
+    radius = 120;
+    radius_sq = radius * radius;
+    
+    for(;;)
+    {
+
+        foreach ( player in GetPlayers() )
+        {
+            dist_sq = distancesquared( player.origin, self.origin );
+            
+            if ( dist_sq < radius_sq && player getstance() != "prone" && !( isdefined( player.teleporting ) && player.teleporting ) )
+            {
+
+                level notify( "player_portal_exit", str_element );
+            }
         }
-
-        if( !isdefined( player ) ) level thread debug_message("couldn't find player Portal Exit...");
-
-        // Threaded so it works with 8 player mods
-        player thread wait_for_portal_exit();
+        
+        wait 0.05;
     }
+
 }
 
-function wait_for_portal_exit(){
-    self endon( "disconnect" );
 
-    // This is an enter portal
-    if( isdefined( self.using_enter_portal ) ) return;
-
-    self waittill( "teleport_finished" );
-
-    // Teleport FX zone is the robot head
-    while( self.zone_name == "zone_robot_head") wait 0.05;
-
-    str_tokens = StrTok(self.zone_name, "_");
-
-    element = str_tokens[1];
-    //level thread debug_message( sprintf("Sending notify {0} with element {1}", "player_portal_exit", element) );
-    level notify( "player_portal_exit", element);
-}
 
 function tomb_wait_air_exit(){
 
@@ -227,7 +247,7 @@ function tomb_wait_electric_exit(){
 
     for(;;){
         level waittill( "player_portal_exit", element );
-        if( element == "bolt" ) return;
+        if( element == "electric" ) return;
     }
 }
 

@@ -674,27 +674,27 @@ function is_button_pressed( button_name = undefined ){
     switch( button_name ){
 
         // COMBAT
-            case BIND_ATTACK: return self ButtonBitState( BIT_ATTACK );
-            case BIND_WEAPHERO: return self ButtonBitState( BIT_OFFHAND_SPECIAL );
-            case BIND_SPEED: return self ButtonBitState( BIT_WALKING );
-            case BIND_SPEED_THROW: return self ButtonBitState( BIT_WALKING, BIT_THROW );
-            case BIND_TOGGLEADS: return self ButtonBitState( BIT_WALKING );
-            case BIND_ACTIVATE: return self ButtonBitState( BIT_ACTIVATE );
-            case BIND_FRAG: return self ButtonBitState( BIT_FRAG );
-            case BIND_SMOKE: return self ButtonBitState( BIT_OFFHANDSECONDARY );
-            case BIND_MELEE: return self ButtonBitState( BIT_MELEE );
-            case BIND_MELEE_ZOOM: return self ButtonBitState( BIT_MELEE );
-            case BIND_RELOAD: return self ButtonBitState( BIT_RELOAD );
-            case BIND_USERELOAD: return self ButtonBitState( BIT_USE_RELOAD );
+            case BIND_ATTACK:       return self ButtonBitState( BIT_ATTACK );
+            case BIND_WEAPHERO:     return self ButtonBitState( BIT_OFFHAND_SPECIAL );
+            case BIND_SPEED:        return ( self ButtonBitState( BIT_WALKING ) && !self ButtonBitState( BIT_THROW ) );
+            case BIND_SPEED_THROW:  return self ButtonBitState( BIT_WALKING, BIT_THROW );
+            case BIND_TOGGLEADS:    return ( self ButtonBitState( BIT_WALKING ) && !self ButtonBitState( BIT_THROW ) );
+            case BIND_ACTIVATE:     return self ButtonBitState( BIT_ACTIVATE );
+            case BIND_FRAG:         return self ButtonBitState( BIT_FRAG );
+            case BIND_SMOKE:        return self ButtonBitState( BIT_OFFHANDSECONDARY );
+            case BIND_MELEE:        return self ButtonBitState( BIT_MELEE );
+            case BIND_MELEE_ZOOM:   return self ButtonBitState( BIT_MELEE );
+            case BIND_RELOAD:       return self ButtonBitState( BIT_RELOAD );
+            case BIND_USERELOAD:    return self ButtonBitState( BIT_USE_RELOAD );
             case BIND_WEAPNEXT_INVENTORY: return self ButtonBitState( BIT_WEAPON_SWITCH );
 
         // MOVEMENT
             case BIND_STANCE: return self ButtonBitState( BIT_STANCE );
             case BIND_GOSTAND: return self ButtonBitState( BIT_ACTION );
             case BIND_PRONE: return self ButtonBitState( BIT_TEMPSTANCE );
-            case BIND_SPRINT: return self ButtonBitState( BIT_JUKE );
-            case BIND_BREATH_SPRINT: return self ButtonBitState( BIT_BREATH, BIT_JUKE );
-            case BIND_HOLDBREATH: return self ButtonBitState( BIT_BREATH );
+            case BIND_SPRINT:       return ( self ButtonBitState( BIT_JUKE )   && !self ButtonBitState( BIT_BREATH ) );
+            case BIND_BREATH_SPRINT:return self ButtonBitState( BIT_BREATH, BIT_JUKE );
+            case BIND_HOLDBREATH:   return ( self ButtonBitState( BIT_BREATH ) && !self ButtonBitState( BIT_JUKE ) );
             case BIND_MOVEUP: return self ButtonBitState( BIT_ACTION );
             case BIND_MOVEDOWN: return self ButtonBitState( BIT_TEMPSTANCE );
             case BIND_FORWARD: return self getnormalizedmovement()[ 0 ] > 0;

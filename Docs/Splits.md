@@ -147,6 +147,7 @@ Extra ("made-up") splits, still registered as EE splits in the source:
 | `Electric_Exit` | `ElectricExit`, `EExit` | Electric portal exited. |
 | `Ice_Exit` | `IceExit`, `IExit` | Ice portal exited. |
 | `Secure_The_Keys_Leave` | `SecureTheKeysLeave`, `STKL` | Leave after securing the keys. |
+| `Fire_Puzzle_1_Complete_Leave` | `FirePuzzle1CompleteLeave`, `FP1CL` | Leave after completing fire puzzle 1. |
 | `Wield_A_Fist_Of_Iron_Enter` | `WieldAFistOfIronEnter`, `WAFOIE` | Enter after wielding a fist of iron. |
 
 ---

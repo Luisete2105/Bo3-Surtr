@@ -1,6 +1,7 @@
 function shared_init()
 {
     #ifdef dev
+        //setdvar( "developer", "2");
         //level thread log_menu_responses();
         //level thread debug_flags();
     #endif
